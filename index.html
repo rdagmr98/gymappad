@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backd
 .nav .cta{background:var(--accent);color:#001014;padding:10px 18px;border-radius:11px;font-weight:800;font-size:14px;box-shadow:var(--glow)}
 @media(max-width:760px){.navlinks{display:none}}
 
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 50px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:54px 0 50px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.5px;
   color:var(--accent);border:1px solid var(--line);background:rgba(0,242,255,.06);
   padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 20px rgba(0,242,255,.06)}
@@ -200,6 +200,53 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
 .exnote{margin-top:22px;color:var(--muted);font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px;justify-content:center}
 .exnote svg{width:18px;height:18px;color:var(--accent)}
 @media(max-width:860px){.exgrid{grid-template-columns:repeat(2,1fr)}}
+.swipe{display:none;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:600;text-align:center}
+/* mobile: tutto più compatto, elementi affiancati, galleria a scorrimento orizzontale */
+@media(max-width:760px){
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;max-width:none;
+    margin:26px -22px 0;padding:6px 22px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gallery::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 54%;scroll-snap-align:center}
+  .gallery .reveal{opacity:1;transform:none}
+  .shot .pf{border-radius:22px;padding:6px}.shot img{border-radius:17px}
+  .shot .cap{margin-top:10px;font-size:14px}.shot .cap small{font-size:12px}
+  .swipe{display:block}
+}
+@media(max-width:560px){
+  section{padding:40px 0}
+  h2{margin:6px 0 10px}
+  .sub{font-size:15px}
+  .hero{padding:26px 0 10px;gap:14px}
+  h1{font-size:34px;letter-spacing:-1px;margin:14px 0 10px}
+  .hero p.lead{font-size:15.5px;margin-bottom:18px}
+  .hero .store:not(.primary){display:none}
+  .trust{gap:6px 14px;margin-top:14px;font-size:12.5px}
+  .phone{width:180px;border-radius:30px;padding:7px}.phone .scr{border-radius:24px}
+  .phone .notch{width:64px;height:18px;top:7px}
+  .phonewrap::before{width:280px;height:280px}
+  .features{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .feat{padding:13px 12px;border-radius:16px;display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center}
+  .feat:last-child:nth-child(odd){grid-column:1/-1}
+  .feat .ico{width:32px;height:32px;border-radius:9px;margin:0}
+  .feat .ico svg{width:18px;height:18px}
+  .feat h3{font-size:14.5px;line-height:1.2;margin:0}
+  .feat p{grid-column:1/-1;margin-top:7px;font-size:12.5px;line-height:1.45}
+  .atmosband{padding:40px 0}
+  .atmos .sub{margin:10px 0 18px}
+  .exgrid{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+  .excard{border-radius:12px}
+  .excard .n{padding:6px 3px;font-size:10.5px;line-height:1.2}
+  .exnote{margin-top:14px;font-size:12.5px}
+  .dlgrid{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:none}
+  .dlcard{padding:22px 10px 12px;border-radius:18px;gap:4px}
+  .dlcard .plat{width:32px;height:32px;margin-bottom:2px}
+  .dlcard .dlname{font-size:17px}
+  .dlcard .dldesc{font-size:12px;min-height:0}
+  .dlcard .price{font-size:15px;margin:2px 0 8px}
+  .dlbtn{padding:10px 6px;font-size:13px}.dlbtn .dm{display:none}
+  #seo-pages{padding:24px 0!important}
+  footer{padding:22px 0}.foot{justify-content:center;text-align:center;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -215,7 +262,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
 <div class="herowrap">
 <div class="herobg"><div class="img"></div><div class="ov"></div></div>
 <div class="wrap">
-  <section class="hero" style="padding-top:54px">
+  <section class="hero">
     <div>
       <span class="eyebrow"><span class="dot"></span>iPhone Web App · Android su Google Play</span>
       <h1>GymApp — app palestra.<br><span class="accent">Vedi i risultati.</span></h1>
@@ -252,14 +299,14 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
     <p class="sub center reveal">Dalla scheda al grafico dei progressi: GymApp segue ogni serie e ti mostra quanto stai migliorando.</p>
   </div>
   <div class="features">
-    <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>La scheda che vuoi</h3><p>Carica quella del tuo personal trainer, della palestra, creala tu stesso oppure scegli uno dei template pronti. Esercizio per esercizio, con serie, ripetizioni e carichi.</p></div>
+    <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>La scheda che vuoi</h3><p>Quella del tuo personal trainer o della palestra, creata da te o da un template pronto: serie, ripetizioni e carichi.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div><h3>Progressi reali</h3><p>Grafici di volume, carico e 1RM stimato. Vedi nero su bianco la tua crescita settimana dopo settimana.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></div><h3>Timer di recupero</h3><p>Countdown automatico tra le serie con avviso sonoro. Resta nel ritmo senza guardare l'orologio.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 4-2 6-1 1.6-3 3-3 6a5 5 0 0 0 10 0c0-2-1-3.2-2-4 .2 1.2-.4 2-1 2 .6-3-1.2-4.6-2-10z"/></svg></div><h3>Streak motivanti</h3><p>Mantieni la striscia di allenamenti e trasforma la costanza in un'abitudine che non molli più.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h2v6H3zM5 7h2v10H5zM17 7h2v10h-2zM19 9h2v6h-2zM7 11h10v2H7z"/></svg></div><h3>Libreria esercizi</h3><p>Animazioni e muscoli coinvolti per ogni movimento. Esegui sempre la tecnica corretta.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></div><h3>Ovunque tu sia</h3><p>Gratis su iPhone come web app e su Android da Google Play, con i widget per la schermata Home.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></div><h3>Riepilogo e record</h3><p>A fine allenamento vedi com'è andata la sessione e quali record personali hai battuto.</p></div>
-    <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div><h3>Peso suggerito</h3><p>La ruota dei kg parte dal carico giusto in base all'ultima volta e ti dice quando è ora di aumentare.</p></div>
+    <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div><h3>Peso suggerito</h3><p>La ruota dei kg parte dal carico dell'ultima volta e ti dice quando aumentare.</p></div>
     <div class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></div><h3>Allenati con un amico</h3><p>Condividi la tua scheda: il tuo amico la prova nella sua app e vi allenate insieme.</p></div>
   </div>
 </div></section>
@@ -278,6 +325,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
     <div class="shot reveal"><div class="pf"><img src="img/screen3.webp" alt="I tuoi progressi" loading="lazy" width="720" height="1558"></div><div class="cap">I tuoi progressi<small>Andamento per microciclo e per esercizio</small></div></div>
     <div class="shot reveal"><div class="pf"><img src="img/screen5.webp" alt="Oltre 1200 esercizi" loading="lazy" width="720" height="1558"></div><div class="cap">Oltre 1200 esercizi<small>GIF animata e muscoli coinvolti per ognuno</small></div></div>
   </div>
+  <div class="swipe">Scorri per vedere le altre schermate &rarr;</div>
 </div></section>
 
 <section class="atmosband reveal">
@@ -331,7 +379,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
       <div class="dlname">Android</div>
       <div class="dldesc">Scaricala subito da Google Play, installazione in un tocco</div>
       <div class="price">Gratis<small>nessun costo</small></div>
-      <span class="dlbtn primary">Scarica da Google Play</span>
+      <span class="dlbtn primary">Scarica<span class="dm"> da Google Play</span></span>
     </a>
   </div>
 </div></section>
