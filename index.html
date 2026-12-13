@@ -125,6 +125,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;letter-spacing:-1px;margin:1
 .feat .ico svg{width:27px;height:27px;color:var(--accent);filter:drop-shadow(var(--glow))}
 .feat h3{font-size:17px;font-weight:800;line-height:1.25}
 .feat p{color:var(--muted);font-size:15px;margin-top:12px}
+.feat .fimg{display:none}
 @media(max-width:860px){.features{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.features{grid-template-columns:1fr}}
 
@@ -233,14 +234,14 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
   .phone .notch{width:64px;height:18px;top:7px}
   .phonewrap::before{width:280px;height:280px}
   .features{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-  .feat{padding:11px 11px;border-radius:14px}
+  /* su mobile immagini al posto del testo: schermata vera col titolo sopra */
+  .feat{padding:0;border-radius:14px;overflow:hidden}
   .feat:last-child:nth-child(odd){grid-column:1/-1}
-  .feat summary{gap:8px}
-  .feat summary::after{font-size:18px;padding-left:2px}
-  .feat .ico{width:30px;height:30px;border-radius:9px}
-  .feat .ico svg{width:17px;height:17px}
-  .feat h3{font-size:13.5px;line-height:1.2}
-  .feat p{margin-top:8px;font-size:12.5px;line-height:1.45}
+  .feat summary{display:block;position:relative;cursor:default}
+  .feat summary::after,.feat .ico,.feat p{display:none}
+  .feat .fimg{display:block;width:100%;height:108px;object-fit:cover;background:#000}
+  .feat h3{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;font-size:13.5px;line-height:1.2;
+    background:linear-gradient(transparent,rgba(0,0,0,.9) 60%)}
   .atmosband{padding:40px 0}
   .atmos .sub{margin:10px 0 18px}
   .exgrid{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
@@ -308,15 +309,15 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
     <h2 class="reveal">Un allenamento più intelligente</h2>
   </div>
   <div class="features">
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>La scheda che vuoi</h3></summary><p>Quella del tuo personal trainer o della palestra, creata da te o da un template pronto: serie, ripetizioni e carichi.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span><h3>Progressi reali</h3></summary><p>Grafici di volume, carico e 1RM stimato. Vedi nero su bianco la tua crescita settimana dopo settimana.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span><h3>Timer di recupero</h3></summary><p>Countdown automatico tra le serie con avviso sonoro. Resta nel ritmo senza guardare l'orologio.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 4-2 6-1 1.6-3 3-3 6a5 5 0 0 0 10 0c0-2-1-3.2-2-4 .2 1.2-.4 2-1 2 .6-3-1.2-4.6-2-10z"/></svg></span><h3>Streak motivanti</h3></summary><p>Mantieni la striscia di allenamenti e trasforma la costanza in un'abitudine che non molli più.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h2v6H3zM5 7h2v10H5zM17 7h2v10h-2zM19 9h2v6h-2zM7 11h10v2H7z"/></svg></span><h3>Libreria esercizi</h3></summary><p>Animazioni e muscoli coinvolti per ogni movimento. Esegui sempre la tecnica corretta.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></span><h3>Ovunque tu sia</h3></summary><p>Gratis su iPhone come web app e su Android da Google Play, con i widget per la schermata Home.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Riepilogo e record</h3></summary><p>A fine allenamento vedi com'è andata la sessione e quali record personali hai battuto.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><h3>Peso suggerito</h3></summary><p>La ruota dei kg parte dal carico dell'ultima volta e ti dice quando aumentare.</p></details>
-    <details class="feat reveal"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Allenati con un amico</h3></summary><p>Condividi la tua scheda: il tuo amico la prova nella sua app e vi allenate insieme.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f1.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>La scheda che vuoi</h3></summary><p>Quella del tuo personal trainer o della palestra, creata da te o da un template pronto: serie, ripetizioni e carichi.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f2.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span><h3>Progressi reali</h3></summary><p>Grafici di volume, carico e 1RM stimato. Vedi nero su bianco la tua crescita settimana dopo settimana.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f3.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span><h3>Timer di recupero</h3></summary><p>Countdown automatico tra le serie con avviso sonoro. Resta nel ritmo senza guardare l'orologio.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f4.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 4-2 6-1 1.6-3 3-3 6a5 5 0 0 0 10 0c0-2-1-3.2-2-4 .2 1.2-.4 2-1 2 .6-3-1.2-4.6-2-10z"/></svg></span><h3>Streak motivanti</h3></summary><p>Mantieni la striscia di allenamenti e trasforma la costanza in un'abitudine che non molli più.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/ex/cable-curl.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h2v6H3zM5 7h2v10H5zM17 7h2v10h-2zM19 9h2v6h-2zM7 11h10v2H7z"/></svg></span><h3>Libreria esercizi</h3></summary><p>Animazioni e muscoli coinvolti per ogni movimento. Esegui sempre la tecnica corretta.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f6.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></span><h3>Ovunque tu sia</h3></summary><p>Gratis su iPhone come web app e su Android da Google Play, con i widget per la schermata Home.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f7.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Riepilogo e record</h3></summary><p>A fine allenamento vedi com'è andata la sessione e quali record personali hai battuto.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f8.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><h3>Peso suggerito</h3></summary><p>La ruota dei kg parte dal carico dell'ultima volta e ti dice quando aumentare.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f9.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Allenati con un amico</h3></summary><p>Condividi la tua scheda: il tuo amico la prova nella sua app e vi allenate insieme.</p></details>
   </div>
 </div></section>
 
