@@ -136,12 +136,6 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;letter-spacing:-1px;margin:1
 .shot:nth-child(3n+2):hover .pf{transform:scale(1.05) translateY(-8px)}
 @media(max-width:760px){.gallery{grid-template-columns:1fr;max-width:320px;margin-left:auto;margin-right:auto}.shot:nth-child(3n+2) .pf{transform:none}}
 
-.videoband{background:linear-gradient(180deg,#05080a,#000);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.videogrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
-.vphone{justify-self:center;position:relative;width:286px;border-radius:42px;padding:11px;
-  background:linear-gradient(160deg,#23262d,#0a0b0e);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(0,242,255,.18),var(--glow)}
-.vphone video{width:100%;border-radius:32px;display:block;background:#000}
-@media(max-width:760px){.videogrid{grid-template-columns:1fr}}
 
 .download{text-align:center}
 .dlgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:44px auto 0;max-width:760px}
@@ -213,7 +207,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
 
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img src="img/icon.png" alt="GymApp"><span>Gym<b>App</b></span></a>
-  <nav class="navlinks"><a href="#funzioni">Funzioni</a><a href="#anteprima">Anteprima</a><a href="#esercizi">Esercizi</a><a href="#video">Video</a><a href="#scarica">Scarica</a></nav>
+  <nav class="navlinks"><a href="#funzioni">Funzioni</a><a href="#anteprima">Anteprima</a><a href="#esercizi">Esercizi</a><a href="#scarica">Scarica</a></nav>
   <a class="cta" href="#scarica">Scarica l'app</a>
 </div></header>
 
@@ -316,18 +310,6 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
     <div class="excard reveal"><div class="im"><img src="img/ex/dumbbell-lateral-raise.webp" alt="Alzate laterali" loading="lazy"></div><div class="n">Alzate laterali</div></div>
   </div>
   <div class="exnote reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>Animazione e muscoli coinvolti per ogni esercizio della tua scheda</div>
-</div></section>
-
-<section id="video" class="videoband"><div class="wrap videogrid">
-  <div class="vphone reveal"><video src="promo.mp4" autoplay muted loop playsinline controls poster="img/screen1.webp"></video></div>
-  <div class="reveal">
-    <div class="kicker">Guarda in 30 secondi</div>
-    <h2>GymApp in azione</h2>
-    <p class="sub">Dalla scheda al grafico dei progressi: ecco come GymApp ti accompagna in ogni allenamento. Premi play.</p>
-    <div class="cta-row" style="margin-top:24px">
-      <a class="store primary" href="#scarica"><svg viewBox="0 0 24 24" fill="#001014"><path d="M5 3l16 9-16 9z"/></svg><span class="tt"><small>Inizia ora</small><span>Scarica l'app</span></span></a>
-    </div>
-  </div>
 </div></section>
 
 <section id="scarica"><div class="wrap download">

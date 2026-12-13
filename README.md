@@ -6,7 +6,6 @@ Sito vetrina per **GymApp**: schede su misura, tracciamento progressi e motivazi
 
 ## Contenuto
 - `index.html` — landing page (single page, tema dark, responsive)
-- `promo.mp4` — video promo verticale (~20s, 720×1280)
 - `img/` — immagini ottimizzate per il web
 - `.github/workflows/pages.yml` — deploy automatico su GitHub Pages
 
