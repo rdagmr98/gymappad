@@ -44,7 +44,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,-apple-system,Roboto,sans-serif;
-  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 .accent{color:var(--accent);text-shadow:var(--glow)}
@@ -69,14 +69,9 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backd
 .nav .cta{background:var(--accent);color:#001014;padding:10px 18px;border-radius:11px;font-weight:800;font-size:14px;box-shadow:var(--glow)}
 @media(max-width:760px){.navlinks{display:none}}
 
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:54px 0 50px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.5px;
-  color:var(--accent);border:1px solid var(--line);background:rgba(0,242,255,.06);
-  padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 20px rgba(0,242,255,.06)}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:var(--glow)}
+.hero{text-align:center;padding:48px 0 40px}
 h1{font-size:clamp(38px,6vw,62px);line-height:1.02;font-weight:900;letter-spacing:-1.6px;margin:20px 0 16px}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:520px;margin-bottom:30px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
 .store{display:flex;align-items:center;gap:12px;padding:13px 20px;border-radius:15px;
   border:1px solid var(--line);background:linear-gradient(180deg,#0c0f15,#07090d);transition:.2s;position:relative}
 .store svg{width:26px;height:26px;flex-shrink:0}
@@ -90,18 +85,6 @@ h1{font-size:clamp(38px,6vw,62px);line-height:1.02;font-weight:900;letter-spacin
 .reco{position:absolute;top:-10px;right:12px;background:var(--accent);color:#001014;font-size:10px;
   font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.4px;box-shadow:var(--glow);display:none}
 .store.primary .reco{display:block}
-.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px;font-weight:600}
-.trust span{display:flex;align-items:center;gap:7px}
-.trust svg{width:16px;height:16px;color:var(--accent)}
-
-.phonewrap{display:flex;justify-content:center;position:relative}
-.phonewrap::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,242,255,.30),transparent 65%);filter:blur(20px);z-index:0}
-.phone{position:relative;z-index:2;width:288px;border-radius:42px;padding:11px;
-  background:linear-gradient(160deg,#23262d,#0a0b0e);
-  box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(0,242,255,.18),var(--glow);animation:float 6s ease-in-out infinite}
-.phone .scr{position:relative;border-radius:32px;overflow:hidden;background:#000;display:block}
-.phone .scr img{width:100%;display:block}
 .phone .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;
   background:#000;border-radius:0 0 16px 16px;z-index:3}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -129,7 +112,7 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;letter-spacing:-1px;margin:1
 @media(max-width:860px){.features{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.features{grid-template-columns:1fr}}
 
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px;align-items:start}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:36px;align-items:start}
 .shot{text-align:center}
 .shot .pf{border-radius:30px;padding:8px;background:linear-gradient(160deg,#23262d,#0a0b0e);
   box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,242,255,.14);transition:.3s}
@@ -137,9 +120,6 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:900;letter-spacing:-1px;margin:1
 .shot img{width:100%;height:auto;border-radius:23px;display:block}
 .shot .cap{margin-top:16px;font-weight:700;font-size:16px}
 .shot .cap small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
-.shot:nth-child(3n+2) .pf{transform:scale(1.05)}
-.shot:nth-child(3n+2):hover .pf{transform:scale(1.05) translateY(-8px)}
-@media(max-width:760px){.gallery{grid-template-columns:1fr;max-width:320px;margin-left:auto;margin-right:auto}.shot:nth-child(3n+2) .pf{transform:none}}
 
 
 .download{text-align:center}
@@ -167,8 +147,6 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
 
 .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding-top:40px}
-  .hero .lead{margin-left:auto;margin-right:auto}.cta-row,.trust{justify-content:center}.phonewrap{margin-top:20px}}
 
 /* hero: foto palestra di sfondo (web) + overlay scuro/ciano */
 .herowrap{position:relative;isolation:isolate}
@@ -216,7 +194,6 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
     margin:26px -22px 0;padding:6px 22px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .gallery::-webkit-scrollbar{display:none}
   .shot{flex:0 0 54%;scroll-snap-align:center}
-  .gallery .reveal{opacity:1;transform:none}
   .shot .pf{border-radius:22px;padding:6px}.shot img{border-radius:17px}
   .shot .cap{margin-top:10px;font-size:14px}.shot .cap small{font-size:12px}
   .swipe{display:block}
@@ -225,23 +202,18 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
   section{padding:40px 0}
   h2{margin:6px 0 10px}
   .sub{font-size:15px}
-  .hero{padding:26px 0 10px;gap:14px}
+  .hero{padding:22px 0 6px}
   h1{font-size:34px;letter-spacing:-1px;margin:14px 0 10px}
-  .hero p.lead{font-size:15.5px;margin-bottom:18px}
   .hero .store:not(.primary){display:none}
-  .trust{gap:6px 14px;margin-top:14px;font-size:12.5px}
-  .phone{width:180px;border-radius:30px;padding:7px}.phone .scr{border-radius:24px}
-  .phone .notch{width:64px;height:18px;top:7px}
-  .phonewrap::before{width:280px;height:280px}
   .features{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   /* su mobile immagini al posto del testo: schermata vera col titolo sopra */
   .feat{padding:0;border-radius:14px;overflow:hidden}
   .feat:last-child:nth-child(odd){grid-column:1/-1}
   .feat summary{display:block;position:relative;cursor:default}
   .feat summary::after,.feat .ico,.feat p{display:none}
-  .feat .fimg{display:block;width:100%;height:108px;object-fit:cover;background:#000}
-  .feat h3{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;font-size:13.5px;line-height:1.2;
-    background:linear-gradient(transparent,rgba(0,0,0,.9) 60%)}
+  .feat .fimg{display:block;width:100%;height:auto;aspect-ratio:5/3;background:#000}
+  .feat:last-child .fimg{aspect-ratio:156/41}
+  .feat h3{padding:7px 10px 9px;font-size:13.5px;line-height:1.2}
   .atmosband{padding:40px 0}
   .atmos .sub{margin:10px 0 18px}
   .exgrid{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
@@ -265,7 +237,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
 
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img src="img/icon.png" alt="GymApp"><span>Gym<b>App</b></span></a>
-  <nav class="navlinks"><a href="#funzioni">Funzioni</a><a href="#anteprima">Anteprima</a><a href="#esercizi">Esercizi</a><a href="#scarica">Scarica</a></nav>
+  <nav class="navlinks"><a href="#funzioni">Funzioni</a><a href="#esercizi">Esercizi</a><a href="#scarica">Scarica</a></nav>
   <a class="cta" href="#scarica">Scarica l'app</a>
 </div></header>
 
@@ -275,9 +247,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
 <div class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow"><span class="dot"></span>iPhone Web App · Android su Google Play</span>
       <h1>GymApp — app palestra.<br><span class="accent">Vedi i risultati.</span></h1>
-      <p class="lead">La tua scheda in palestra: serie, recupero e progressi in un tocco.</p>
       <div class="cta-row">
         <a class="store" id="btn-ios" href="https://rdagmr98.github.io/GymApp/" target="_blank" rel="noopener">
           <span class="reco">Consigliato per te</span>
@@ -290,15 +260,16 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
           <span class="tt"><small>Android · Google Play · Gratis</small><span>Scarica gratis</span></span>
         </a>
       </div>
-      <div class="trust">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5 11-11"/></svg>Schede personalizzate</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5 11-11"/></svg>Cronologia completa</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5 11-11"/></svg>Gratis su Android e iPhone</span>
-      </div>
     </div>
-    <div class="phonewrap">
-      <div class="phone"><span class="notch"></span><span class="scr"><img src="img/screen1.webp" alt="GymApp dashboard"></span></div>
+    <div class="gallery">
+      <div class="shot"><div class="pf"><img src="img/screen1.webp" alt="La tua home" width="720" height="1558"></div><div class="cap">La tua home</div></div>
+      <div class="shot"><div class="pf"><img src="img/screen6.webp" alt="Allenamento di oggi" width="720" height="1558"></div><div class="cap">Allenamento di oggi</div></div>
+      <div class="shot"><div class="pf"><img src="img/screen4.webp" alt="Serie in un tocco" loading="lazy" width="720" height="1558"></div><div class="cap">Serie in un tocco</div></div>
+      <div class="shot"><div class="pf"><img src="img/screen2.webp" alt="Timer di recupero" loading="lazy" width="720" height="1558"></div><div class="cap">Timer di recupero</div></div>
+      <div class="shot"><div class="pf"><img src="img/screen3.webp" alt="I tuoi progressi" loading="lazy" width="720" height="1558"></div><div class="cap">I tuoi progressi</div></div>
+      <div class="shot"><div class="pf"><img src="img/screen5.webp" alt="Oltre 1200 esercizi" loading="lazy" width="720" height="1558"></div><div class="cap">Oltre 1200 esercizi</div></div>
     </div>
+    <div class="swipe">Scorri &rarr;</div>
   </section>
 </div>
 </div>
@@ -313,28 +284,12 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:40px 0;color:var(--mut
     <details class="feat reveal"><summary><img class="fimg" src="img/f2.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span><h3>Progressi reali</h3></summary><p>Grafici di volume, carico e 1RM stimato. Vedi nero su bianco la tua crescita settimana dopo settimana.</p></details>
     <details class="feat reveal"><summary><img class="fimg" src="img/f3.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span><h3>Timer di recupero</h3></summary><p>Countdown automatico tra le serie con avviso sonoro. Resta nel ritmo senza guardare l'orologio.</p></details>
     <details class="feat reveal"><summary><img class="fimg" src="img/f4.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 4-2 6-1 1.6-3 3-3 6a5 5 0 0 0 10 0c0-2-1-3.2-2-4 .2 1.2-.4 2-1 2 .6-3-1.2-4.6-2-10z"/></svg></span><h3>Streak motivanti</h3></summary><p>Mantieni la striscia di allenamenti e trasforma la costanza in un'abitudine che non molli più.</p></details>
-    <details class="feat reveal"><summary><img class="fimg" src="img/ex/cable-curl.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h2v6H3zM5 7h2v10H5zM17 7h2v10h-2zM19 9h2v6h-2zM7 11h10v2H7z"/></svg></span><h3>Libreria esercizi</h3></summary><p>Animazioni e muscoli coinvolti per ogni movimento. Esegui sempre la tecnica corretta.</p></details>
+    <details class="feat reveal"><summary><img class="fimg" src="img/f5.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h2v6H3zM5 7h2v10H5zM17 7h2v10h-2zM19 9h2v6h-2zM7 11h10v2H7z"/></svg></span><h3>Libreria esercizi</h3></summary><p>Animazioni e muscoli coinvolti per ogni movimento. Esegui sempre la tecnica corretta.</p></details>
     <details class="feat reveal"><summary><img class="fimg" src="img/f6.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></span><h3>Ovunque tu sia</h3></summary><p>Gratis su iPhone come web app e su Android da Google Play, con i widget per la schermata Home.</p></details>
     <details class="feat reveal"><summary><img class="fimg" src="img/f7.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Riepilogo e record</h3></summary><p>A fine allenamento vedi com'è andata la sessione e quali record personali hai battuto.</p></details>
     <details class="feat reveal"><summary><img class="fimg" src="img/f8.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><h3>Peso suggerito</h3></summary><p>La ruota dei kg parte dal carico dell'ultima volta e ti dice quando aumentare.</p></details>
     <details class="feat reveal"><summary><img class="fimg" src="img/f9.webp" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></span><h3>Allenati con un amico</h3></summary><p>Condividi la tua scheda: il tuo amico la prova nella sua app e vi allenate insieme.</p></details>
   </div>
-</div></section>
-
-<section id="anteprima"><div class="wrap">
-  <div class="center" style="max-width:680px">
-    <div class="kicker reveal">Anteprima</div>
-    <h2 class="reveal">Bella da usare, ogni giorno</h2>
-  </div>
-  <div class="gallery">
-    <div class="shot reveal"><div class="pf"><img src="img/screen6.webp" alt="Allenamento di oggi" loading="lazy" width="720" height="1558"></div><div class="cap">Allenamento di oggi<small>GIF di ogni esercizio e carichi dell'ultima volta</small></div></div>
-    <div class="shot reveal"><div class="pf"><img src="img/screen4.webp" alt="Serie in un tocco" loading="lazy" width="720" height="1558"></div><div class="cap">Serie in un tocco<small>Giri la ruota di kg e ripetizioni, il peso è già suggerito</small></div></div>
-    <div class="shot reveal"><div class="pf"><img src="img/screen2.webp" alt="Timer di recupero" loading="lazy" width="720" height="1558"></div><div class="cap">Timer di recupero<small>Parte da solo e ti mostra la prossima serie</small></div></div>
-    <div class="shot reveal"><div class="pf"><img src="img/screen1.webp" alt="La tua home" loading="lazy" width="720" height="1558"></div><div class="cap">La tua home<small>Streak, allenamento di oggi e scorciatoie</small></div></div>
-    <div class="shot reveal"><div class="pf"><img src="img/screen3.webp" alt="I tuoi progressi" loading="lazy" width="720" height="1558"></div><div class="cap">I tuoi progressi<small>Andamento per microciclo e per esercizio</small></div></div>
-    <div class="shot reveal"><div class="pf"><img src="img/screen5.webp" alt="Oltre 1200 esercizi" loading="lazy" width="720" height="1558"></div><div class="cap">Oltre 1200 esercizi<small>GIF animata e muscoli coinvolti per ognuno</small></div></div>
-  </div>
-  <div class="swipe">Scorri per vedere le altre schermate &rarr;</div>
 </div></section>
 
 <section class="atmosband reveal">
